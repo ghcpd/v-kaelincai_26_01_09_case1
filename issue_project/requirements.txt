@@ -1,0 +1,37 @@
+# OUTDATED DEPENDENCIES - WILL CAUSE TEST FAILURES
+# ================================================
+# This requirements file contains obsolete library versions
+# that lack modern API features required by the codebase.
+#
+# These versions will cause ALL tests to FAIL with various errors.
+
+# matplotlib 3.5.0 - Missing stairs() method
+# ISSUE: AttributeError: 'Axes' object has no attribute 'stairs'
+# REQUIRED: matplotlib >= 3.7.0
+matplotlib==3.5.0
+
+# numpy 1.21.0 - Missing 'method' parameter in percentile()
+# ISSUE: TypeError: percentile() got an unexpected keyword argument 'method'
+# REQUIRED: numpy >= 1.24.0
+numpy==1.21.0
+
+# pandas 1.3.0 - Datetime resampling issues
+# ISSUE: Various datetime/resampling errors or incorrect results
+# REQUIRED: pandas >= 1.5.0
+pandas==1.3.0
+
+# pytest 6.2.0 - Outdated testing framework
+# ISSUE: Missing modern features and improved error messages
+# REQUIRED: pytest >= 7.4.0
+pytest==6.2.0
+
+# pytest-mock 3.5.0 - Compatibility issues
+# REQUIRED: pytest-mock >= 3.11.0
+pytest-mock==3.5.0
+
+# Security Warning:
+# These outdated versions may contain known security vulnerabilities (CVEs).
+# Do NOT use in production environments.
+#
+# YOUR TASK: Determine the correct upgraded versions needed to fix the issues.
+# See TASK_PROMPT.md for detailed instructions.
