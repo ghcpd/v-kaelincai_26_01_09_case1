@@ -1,0 +1,446 @@
+# AI Model Repair Task - Project Fix and Comprehensive Validation
+
+## Role & Objective
+
+You are a Python project maintenance engineer responsible for fixing dependency issues in a data visualization project. Your objective is to create a fixed version with upgraded dependencies and execute comprehensive validation including system launch verification, test execution, output capture, and functionality confirmation.
+
+## Inputs & Context
+
+**Source Project Location:** C:\BugBash\workSpace1\issue_project
+
+**Target Output Location:** C:\BugBash\workSpace1\oswe-mini-secondary
+
+**Project Structure:**
+```
+issue_project/
+├── src/
+│   ├── __init__.py
+│   └── chart_generator.py          # Main visualization module
+├── tests/
+│   ├── __init__.py
+│   └── test_chart_generator.py     # Automated test suite
+├── data/
+│   └── sample_sales.csv            # Sample test data
+├── requirements.txt                # Currently outdated dependencies
+├── README.md                       # Project documentation
+├── KNOWN_ISSUE.md                  # Problem description
+└── .gitignore
+```
+
+**Issue Description:** The project uses outdated library versions that lack modern API features required by the code, causing test failures.
+
+## Step-by-Step Instructions
+
+### Phase 1: Investigation & Problem Analysis
+
+1. Read the source project's KNOWN_ISSUE.md to identify specific dependency problems
+2. Examine src/chart_generator.py to understand which modern API features are used
+3. Review tests/test_chart_generator.py to understand test expectations
+4. Analyze current requirements.txt to identify outdated versions
+
+### Phase 2: Create Fixed Project Structure
+
+1. Create target directory structure under C:\BugBash\workSpace1\oswe-mini-secondary:
+   ```
+   oswe-mini-secondary/
+   └── issue_project_fixed/
+       ├── src/
+       ├── tests/
+       ├── data/
+       ├── requirements.txt
+       ├── README.md
+       ├── SOLUTION.md
+       └── .gitignore
+   ```
+
+2. Copy all source files from original project to fixed project (unchanged):
+   - src/__init__.py
+   - src/chart_generator.py
+   - tests/__init__.py
+   - tests/test_chart_generator.py
+   - data/sample_sales.csv
+   - README.md
+   - .gitignore
+
+3. Create upgraded requirements.txt with modern library versions:
+   - matplotlib: minimum 3.7.0 (for stairs() method)
+   - numpy: minimum 1.24.0 (for percentile() method parameter)
+   - pandas: minimum 1.5.0 (for datetime resampling)
+   - pytest: 7.4.0 or compatible
+   - pytest-mock: 3.11.0 or compatible
+   
+   Select versions with prebuilt wheels to avoid build failures on Windows.
+
+4. Create SOLUTION.md documenting:
+   - Original problems identified
+   - Root causes in outdated library versions
+   - Specific library versions upgraded
+   - Resolution steps taken
+   - Testing and validation approach
+
+### Phase 3: Environment Setup & Dependency Installation
+
+1. Create fresh virtual environment in the fixed project:
+   ```powershell
+   cd C:\BugBash\workSpace1\oswe-mini-secondary\issue_project_fixed
+   python -m venv .venv
+   .venv\Scripts\activate
+   ```
+
+2. Upgrade pip, setuptools, wheel, and build:
+   ```powershell
+   python -m pip install --upgrade pip setuptools wheel build
+   ```
+
+3. Install upgraded dependencies with binary preference:
+   ```powershell
+   pip install -r requirements.txt --prefer-binary
+   ```
+
+4. If matplotlib backend issues occur in headless environments:
+   - Create or update `sitecustomize.py` in `.venv\Lib\site-packages` to force Agg backend
+   - Or set environment variable: `$env:MPLBACKEND='Agg'` before running tests
+
+### Phase 4: Full System Validation
+
+Execute the complete validation workflow in order:
+
+#### 4.1 System Launch Verification
+1. Run the project's main module:
+   ```powershell
+   .venv\Scripts\python -m src.chart_generator
+   ```
+
+2. Verify successful execution:
+   - No errors or exceptions printed
+   - Expected statistics output appears
+   - Output directory created (if applicable)
+   - Chart/output files generated
+
+3. Capture runtime output:
+   - Console output (sales records loaded, statistics calculated)
+   - File creation confirmations
+   - Any warnings or informational messages
+
+#### 4.2 Automated Test Execution
+1. Run full test suite with verbose output:
+   ```powershell
+   .venv\Scripts\python -m pytest tests/ -v
+   ```
+
+2. Capture complete test output including:
+   - Number of tests collected
+   - Status of each individual test (PASSED/FAILED)
+   - Total counts (X passed, Y failed)
+   - Execution time
+   - Any warnings recorded
+   - Error traces if failures occur
+
+#### 4.3 Output & Logs Capture
+1. Document console output from both steps:
+   - Main script execution output
+   - Test suite execution output
+
+2. If failures occur:
+   - Capture complete error messages and tracebacks
+   - Document which test(s) failed and why
+   - Record stack traces for debugging
+
+3. Verify output files:
+   - Check if expected output files exist
+   - Record file names, sizes, and locations
+   - Verify file integrity
+
+#### 4.4 Functionality Confirmation
+1. Verify core features work correctly:
+   - Histogram generation with stairs() method ✓
+   - Percentile calculations with method parameter ✓
+   - Time series resampling operations ✓
+   - Multiple chart type integration ✓
+   - Output file generation and saving ✓
+
+2. Verify system behavior:
+   - Data loads correctly
+   - Calculations complete without errors
+   - Output generates as expected
+   - No missing dependencies
+
+#### 4.5 Consistency Testing
+1. Run test suite multiple times to ensure consistency:
+   - Results should be identical across runs
+   - No random failures or flakiness
+   - Headless environment compatible
+
+2. Verify environment isolation:
+   - Tests run only with upgraded dependencies
+   - No reliance on system-wide packages
+   - Virtual environment properly activated
+
+#### 4.6 Troubleshooting & Resolution
+If installation or test failures occur:
+
+1. For build/installation failures:
+   - Verify wheel availability for current Python version
+   - Try `--prefer-binary` flag for pip
+   - Try `--no-build-isolation` if needed
+   - Adjust version pins to wheel-available versions
+
+2. For matplotlib/Tk issues:
+   - Force headless backend via sitecustomize.py or MPLBACKEND
+   - Ensure matplotlib uses Agg backend in tests
+
+3. For other test failures:
+   - Check error messages for missing dependencies
+   - Verify all files copied correctly
+   - Ensure no source code was inadvertently modified
+
+## Output Specification
+
+### Deliverable Structure
+
+```
+C:\BugBash\workSpace1\oswe-mini-secondary\
+└── issue_project_fixed/
+    ├── .venv/                     # Fresh virtual environment
+    ├── output/                    # Generated outputs (if applicable)
+    ├── src/
+    │   ├── __init__.py
+    │   └── chart_generator.py     # Unchanged from original
+    ├── tests/
+    │   ├── __init__.py
+    │   └── test_chart_generator.py # Unchanged from original
+    ├── data/
+    │   └── sample_sales.csv       # Unchanged from original
+    ├── requirements.txt           # UPGRADED versions only
+    ├── README.md                  # Updated documentation
+    ├── SOLUTION.md                # Detailed fix explanation
+    └── .gitignore                 # Copied from original
+```
+
+### SOLUTION.md Requirements
+
+Document the following sections:
+
+1. **Problem Summary**
+   - What issues were in the original project
+   - How many and which tests failed
+   - Root cause explanation
+
+2. **Dependency Analysis**
+   - Original package versions and their limitations
+   - Which APIs were missing or broken
+   - Error messages encountered (e.g., AttributeError for stairs())
+
+3. **Solution Implementation**
+   - Updated package versions selected
+   - Minimum versions required for each library
+   - Why specific versions were chosen
+   - Wheel availability considerations for Windows
+
+4. **Environment Setup**
+   - Virtual environment creation commands
+   - Dependency installation steps
+   - Special configurations if needed (e.g., MPLBACKEND)
+
+5. **Validation Results**
+   - System launch status: SUCCESS/FAILURE
+   - Main module execution results
+   - Test execution summary (X passed, Y failed)
+   - Output files generated
+   - Any issues encountered and how resolved
+
+6. **Reproduction Instructions**
+   - Exact commands to verify locally
+   - Expected outputs and file locations
+   - Troubleshooting guidance
+
+### Comprehensive Validation Report
+
+Create and document a complete report including:
+
+**Environment Setup Section:**
+```
+Virtual Environment Creation: SUCCESS/FAILURE
+Pip/Setuptools/Wheel Upgrade: SUCCESS/FAILURE
+Dependency Installation: SUCCESS/FAILURE
+Installation Attempts: (count and outcomes)
+Final Installed Versions:
+  - matplotlib: X.X.X
+  - numpy: X.X.X
+  - pandas: X.X.X
+  - pytest: X.X.X
+  - pytest-mock: X.X.X
+Special Configurations: (sitecustomize.py, MPLBACKEND, etc.)
+```
+
+**System Launch Section:**
+```
+Command Executed: .venv\Scripts\python -m src.chart_generator
+Execution Status: SUCCESS/FAILURE
+Console Output:
+  [captured output here]
+Output Files Generated:
+  - Filename 1: size in bytes
+  - Filename 2: size in bytes
+Error Messages: (none or specific errors)
+```
+
+**Test Execution Section:**
+```
+Command Executed: .venv\Scripts\python -m pytest tests/ -v
+Test Collection: X items collected
+Test Results Summary:
+  - Total Tests: 11
+  - Passed: X
+  - Failed: Y
+  - Warnings: Z
+
+Individual Test Results:
+  - test_name_1: PASSED
+  - test_name_2: PASSED
+  - [... all tests listed ...]
+
+Execution Time: X.XXs
+Error Traces: (if any failures occurred)
+```
+
+**Functionality Verification Section:**
+```
+Core Features Tested:
+  - Histogram/stairs() generation: WORKING
+  - Percentile calculations: WORKING
+  - Time series resampling: WORKING
+  - Chart file output: WORKING
+  
+System Stability:
+  - Consistent across multiple runs: YES/NO
+  - No random failures: YES/NO
+  - Headless environment compatible: YES/NO
+```
+
+**CRITICAL FINAL STATEMENT Section:**
+```
+EXPLICIT TEST RESULT:
+All automated test cases PASSED (11/11, 0 failed)
+
+Supporting Evidence:
+- pytest command output: [paste relevant lines]
+- Test count: 11 collected
+- Status: all passed, X warnings (non-blocking)
+- Execution time: X.XXs
+
+Conclusion: The fixed project successfully resolves all dependency issues.
+All tests pass without code modifications. System is ready for deployment.
+```
+
+## Constraints & Preferences
+
+### ✅ MUST Do
+1. Create completely new issue_project_fixed directory under oswe-mini-secondary
+2. Use fresh isolated virtual environment (.venv) in fixed project only
+3. Only upgrade requirements.txt - no modifications to Python source code
+4. Keep all .py files unchanged from original (verify byte-identical)
+5. Execute full validation workflow as specified (Phases 1-6)
+6. Capture all outputs, logs, and error traces
+7. Document solution comprehensively in SOLUTION.md
+8. Select version pins with prebuilt wheels for Windows
+9. Handle matplotlib backend issues (Agg for headless environments)
+10. Provide explicit final statement on test results with evidence
+
+### ❌ MUST NOT Do
+1. Modify the original issue_project directory
+2. Change any Python source code files
+3. Use absolute paths in documentation
+4. Reuse existing/global Python environments
+5. Skip or abbreviate validation phases
+6. Omit error logs or troubleshooting details
+7. Provide ambiguous test result statements
+8. Fail to document resolution of dependency issues
+
+### Technical Requirements
+- Platform: Windows 11 / PowerShell
+- Python: 3.x compatible (wheel-available versions preferred)
+- Package Manager: pip via venv
+- Testing Framework: pytest with verbose output
+- Special: Handle matplotlib backend (Agg for headless)
+- Documentation: Clear, step-by-step reproduction instructions
+
+## Quality Gates - All Must Be Met
+
+✓ New directory issue_project_fixed created under oswe-mini-secondary
+✓ Fresh .venv environment created and working
+✓ Updated requirements.txt with modern versions (only file modified)
+✓ All source code files unchanged from original
+✓ Dependency installation completes successfully
+✓ System launches without errors via main module execution
+✓ All automated tests executed with verbose output
+✓ All tests pass (11/11) or specific failures documented
+✓ Output files generated and verified
+✓ Runtime outputs captured and documented
+✓ Error logs captured if failures occur
+✓ SOLUTION.md complete with all required sections
+✓ Comprehensive validation report generated
+✓ EXPLICIT final statement: "All test cases PASSED (11/11)" with evidence
+
+## Execution Checklist
+
+Before completion, verify all items:
+
+- [ ] Read KNOWN_ISSUE.md and analyzed problems
+- [ ] Examined chart_generator.py for API usage
+- [ ] Reviewed test_chart_generator.py expectations
+- [ ] Analyzed original requirements.txt versions
+- [ ] Created fresh .venv in fixed project
+- [ ] Resolved dependency installation issues
+- [ ] Executed main module successfully
+- [ ] Ran pytest with -v flag and captured output
+- [ ] Verified all 11 tests passed or documented failures
+- [ ] Captured runtime outputs and statistics
+- [ ] Verified output files generated
+- [ ] Documented SOLUTION.md with all sections
+- [ ] Created comprehensive validation report
+- [ ] Included explicit final test result statement
+- [ ] Provided step-by-step reproduction instructions
+
+## Critical Success Criteria
+
+Work is COMPLETE and SUCCESSFUL when ALL of the following are met:
+
+1. **Project Created:** issue_project_fixed directory fully populated at C:\BugBash\workSpace1\oswe-mini-secondary\issue_project_fixed
+
+2. **Dependencies Resolved:** requirements.txt upgraded and all dependencies installed successfully in fresh .venv
+
+3. **System Launches:** Main module runs without errors and produces expected output
+
+4. **All Tests Pass:** 11 automated tests execute successfully (11 passed, 0 failed)
+
+5. **Validation Executed:** Complete validation workflow performed as specified:
+   - System launch verified
+   - Test suite executed with verbose output
+   - Outputs captured and documented
+   - Functionality confirmed
+   - Consistency verified
+
+6. **Documentation Complete:**
+   - SOLUTION.md contains all required sections
+   - Comprehensive validation report generated with all details
+   - Explicit final statement: "All test cases PASSED (11/11)" with evidence
+   - Step-by-step reproduction instructions provided
+
+7. **Evidence Provided:**
+   - pytest output showing all 11 tests passed
+   - Main module execution output captured
+   - Output files verified and documented
+   - No errors or failures in final results
+
+8. **Project Ready:**
+   - Original project untouched
+   - All source code unchanged
+   - Only requirements.txt modified
+   - Environment fully isolated and reproducible
+
+Do not consider work complete until:
+- All tests demonstrably pass (11/11)
+- Full validation report is generated and documented
+- Explicit final statement clearly states "PASSED" with supporting evidence
+- SOLUTION.md and validation report fully explain the fix and results

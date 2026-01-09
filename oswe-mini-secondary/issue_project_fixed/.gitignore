@@ -1,0 +1,16 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+
+# Test output
+.pytest_cache/
+
+# Output files
+output/
+
+# OS files
+.DS_Store
+Thumbs.db
