@@ -1,0 +1,17 @@
+# Upgraded dependency pins — minimum API versions and wheels-friendly pins
+# NOTE: the code requires at least matplotlib>=3.7.0, numpy>=1.24.0, pandas>=1.5.0.
+# The pins below are chosen to be API-compatible and provide prebuilt wheels
+# for modern Python (including CPython 3.12) so installs succeed in CI/dev.
+
+# Matplotlib (stairs() available since 3.7.0)
+matplotlib==3.8.1
+
+# NumPy (percentile(method=...) available since 1.24.0)
+numpy==1.26.2
+
+# Pandas (datetime/resample fixes present since 1.5.x)
+pandas==2.1.3
+
+# Testing
+pytest==7.4.2
+pytest-mock==3.11.0
