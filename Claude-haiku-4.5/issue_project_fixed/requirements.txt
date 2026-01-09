@@ -1,0 +1,26 @@
+# UPGRADED DEPENDENCIES - FIXED FOR MODERN API FEATURES
+# ======================================================
+# This requirements file contains upgraded library versions
+# that support all modern API features required by the codebase.
+#
+# All issues have been resolved by upgrading to these versions.
+
+# matplotlib >= 3.7.0 - Includes stairs() method
+# FIXED: stairs() method is now available
+matplotlib>=3.7.0
+
+# numpy >= 1.24.0 - Includes method parameter in percentile()
+# FIXED: percentile() now supports method parameter
+numpy>=1.24.0
+
+# pandas >= 1.5.0 - Improved datetime operations and resampling
+# FIXED: datetime operations and resampling work correctly
+pandas>=1.5.0
+
+# pytest >= 7.4.0 - Modern testing framework
+# FIXED: Improved error messages and features
+pytest>=7.4.0
+
+# pytest-mock >= 3.11.0 - Updated compatibility
+# FIXED: Compatible with modern pytest versions
+pytest-mock>=3.11.0

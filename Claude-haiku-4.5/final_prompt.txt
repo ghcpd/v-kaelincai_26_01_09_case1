@@ -1,0 +1,170 @@
+# GitHub Automated Upload Tool - Final Prompt
+
+## Role & Objective
+
+You are a Python automation developer tasked with creating a comprehensive GitHub upload automation tool. Your objective is to develop scripts and supporting documentation that enable automated uploading of Python project directories to GitHub with intelligent branch organization and Pull Request support.
+
+## Inputs & Context
+
+**Source Directory Structure:**
+- Project directory containing:
+  - `issue_project/` (required directory)
+  - `FIX_PROMPT.md` (required file)
+  - Multiple model solution directories (e.g., `Claude-haiku-4.5/`, `oswe-mini-prime/`)
+  - Corresponding text files for each model (e.g., `Claude-haiku-4.5.txt`)
+  - Optional `.git/` repository (will be created if missing)
+
+**Target Repository:**
+- GitHub repository with remote configured (via `git clone` or `git remote add origin <URL>`)
+- Two types of branches needed:
+  - `main` branch (for base project files)
+  - Model-specific branches (one per model, based on main)
+
+## Step-by-Step Instructions
+
+### 1. Project Directory Analysis
+- Scan the project directory to identify all model solution folders
+- Match each model folder with its corresponding `.txt` file
+- Validate that `issue_project/` directory and `FIX_PROMPT.md` file exist
+
+### 2. Branch Strategy Implementation
+- **Main Branch**: Contains only `issue_project/` directory and `FIX_PROMPT.md` file
+- **Model Branches**: Created based on main branch (NOT orphan branches)
+  - Each model branch includes ALL content from main branch
+  - Plus the model-specific folder and its corresponding `.txt` file
+  - This structure enables Pull Request creation for comparing/merging solutions
+
+### 3. Script Development
+Create automation scripts in `bugbash_upload/` directory that:
+- Auto-detect all model branches by scanning for model directories
+- Initialize Git repository if not already present
+- Upload main branch content with proper commit
+- Create and upload each model branch with proper commit
+- Force push to remote (`-f` flag) to overwrite existing branches
+- Support both single project and batch (multiple projects) upload modes
+
+### 4. Supported Execution Methods
+Provide the following ways to run the upload tool:
+- PowerShell script (`.ps1`) - Recommended for Windows
+- Python script (`.py`) - Cross-platform direct execution
+- Batch file (`.bat`) - Windows batch execution
+- Bash script (`.sh`) - Linux/Mac support
+- Interactive menu version - For user-friendly operation
+
+### 5. Batch Processing Support
+- Allow processing multiple project directories matching pattern `v-kaelincai_*_case*`
+- Support specifying root directory for batch operations
+- Display progress and summary statistics
+
+### 6. Documentation Delivery
+Create comprehensive documentation:
+- `README.md` - Complete feature explanation and usage guide
+- `QUICKSTART.md` - 5-minute quick start guide
+- `CHECKLIST.md` - Pre-use verification checklist
+- `EXAMPLES.md` - Detailed usage examples
+- `HOW_TO_CREATE_PR.md` - Pull Request creation guide
+- `PROJECT_OVERVIEW.md` - Project structure overview
+- `START_HERE.md` - Beginner guide
+- `CHANGELOG.md` - Version history and updates
+
+## Output Specification
+
+### File Structure to Create
+```
+bugbash_upload/
+├── upload_to_github.py          # Core Python script
+├── upload_github.ps1             # PowerShell script
+├── upload_github.bat             # Batch script
+├── upload_github.sh              # Bash script
+├── batch_upload.ps1              # Batch processing
+├── interactive_upload.ps1        # Interactive menu
+├── config.py                     # Configuration file
+├── test_upload.py                # Test suite
+├── README.md                     # Full documentation
+├── QUICKSTART.md                 # Quick start guide
+├── CHECKLIST.md                  # Verification checklist
+├── EXAMPLES.md                   # Usage examples
+├── HOW_TO_CREATE_PR.md           # PR guide
+├── PROJECT_OVERVIEW.md           # Project overview
+├── START_HERE.md                 # Beginner guide
+├── CHANGELOG.md                  # Version history
+└── .gitignore                    # Git ignore rules
+```
+
+### Runtime Output
+- Clear progress messages showing which branches are being processed
+- Success/failure status for main branch upload
+- Success/failure status for each model branch upload
+- Summary statistics at completion
+- Detailed error messages if failures occur
+
+## Constraints & Preferences
+
+### ✅ Must Do
+1. Create completely new project structure in `bugbash_upload/`
+2. Auto-detect all model folders by matching with `.txt` files
+3. Create fresh `.venv` virtual environment for testing if needed
+4. Base model branches on main branch (NOT orphan branches)
+5. Include all main branch content in model branches
+6. Support Pull Request creation workflow
+7. Provide clear documentation for all features
+8. Handle both single and batch project uploads
+9. Validate remote repository configuration exists
+10. Use force push (`-f`) to overwrite remote branches
+
+### ❌ Must NOT Do
+1. Modify original project files in source directory
+2. Create orphan branches (model branches must be based on main)
+3. Use absolute hardcoded paths in scripts
+4. Remove model branch content from final result
+5. Make code modifications to source files
+6. Require manual Git configuration if using `git clone`
+
+### Technical Requirements
+- **Language Support**: PowerShell, Python 3.6+, Bash, Batch
+- **Platform Support**: Windows, Linux, macOS
+- **Git Requirement**: Must be installed and configured
+- **Remote Repository**: Must be configured before upload
+- **Authentication**: Support for SSH keys or Personal Access Tokens
+
+### Special Handling
+- Clone method: Remote repository automatically configured, no manual setup needed
+- Local method: Manual `git init` and `git remote add origin` required
+- Execution location: Run scripts from `bugbash_upload/` directory, pass project path as argument
+- Relative paths: Supported (e.g., `..\project-name`)
+- Absolute paths: Also supported (e.g., `C:\gitFile\project-name`)
+
+## Quality Gates
+
+Before completion, verify:
+✓ All scripts execute without syntax errors
+✓ Auto-detection correctly identifies all model branches
+✓ Main branch contains only `issue_project/` and `FIX_PROMPT.md`
+✓ Each model branch contains main content + model-specific files
+✓ All tests pass (if test suite included)
+✓ Documentation is complete and accurate
+✓ Both single and batch upload modes function correctly
+✓ Interactive menu provides clear user guidance
+✓ Error handling provides helpful messages
+✓ Pull Request creation is now possible from model branches
+✓ Force push correctly overwrites remote branches
+
+## Critical Success Factors
+
+1. **Pull Request Support**: Model branches MUST be based on main (not orphan) so users can create PRs
+2. **Auto-Detection**: Script must automatically find all model folders by scanning directory
+3. **Complete Content**: Model branches must include ALL main branch files plus model-specific additions
+4. **Documentation**: Comprehensive guides covering all scenarios and edge cases
+5. **Flexibility**: Support multiple execution methods and batch processing
+6. **Clarity**: Clear output messages and documentation for users
+7. **Robustness**: Proper error handling and validation of configurations
+
+---
+
+**Implementation Priority:**
+The solution must enable users to:
+1. Clone a repository from GitHub
+2. Run the upload script pointing to their project directory
+3. Have all branches automatically created with proper file organization
+4. Be able to create Pull Requests from model branches to compare/merge solutions
+5. Support batch processing of multiple case directories
