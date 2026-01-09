@@ -1,0 +1,241 @@
+# AI Model Repair Task - Complete Project Fix and Validation
+
+## Role & Objective
+
+You are a Python project maintenance engineer responsible for identifying and fixing dependency issues in a data visualization project. Your task is to analyze outdated library dependencies, upgrade them to modern versions, create a fixed project copy, and perform comprehensive validation to ensure all functionality works correctly.
+
+## Inputs & Context
+
+**Source:** A Python data visualization project with outdated dependencies causing test failures.
+
+**Project Structure:**
+- `issue_project/` — Original project with broken tests
+  - `src/chart_generator.py` — Main visualization module
+  - `tests/test_chart_generator.py` — Automated test suite
+  - `data/sample_sales.csv` — Sample data
+  - `requirements.txt` — Outdated dependency versions
+  - `KNOWN_ISSUE.md` — Problem documentation
+  - `README.md` — Project documentation
+  - `.gitignore` — Ignore file
+
+**Workspace Location:** `C:\BugBash\workSpace3\grok-fast\`
+
+## Step-by-Step Instructions
+
+### Phase 1: Investigation
+1. Read `issue_project/KNOWN_ISSUE.md` to identify specific dependency problems
+2. Examine `issue_project/src/chart_generator.py` to understand which modern API features are being used
+3. Review `issue_project/tests/test_chart_generator.py` to understand test expectations
+4. Analyze current `issue_project/requirements.txt` to identify outdated versions
+
+### Phase 2: Problem Reproduction
+1. Create a fresh Python virtual environment in the original project:
+   ```powershell
+   cd issue_project
+   python -m venv .venv
+   .venv\Scripts\activate
+   ```
+2. Install the outdated dependencies:
+   ```powershell
+   pip install -r requirements.txt
+   ```
+3. Run the test suite to confirm failures:
+   ```powershell
+   pytest tests/ -v
+   ```
+4. Document which specific tests fail and capture error messages
+
+### Phase 3: Solution Development
+1. Create a new fixed project directory alongside the original:
+   ```
+   grok-fast/
+   ├── issue_project/                    # Original (unchanged)
+   └── issue_project_fixed/              # Your new fixed version
+       ├── src/
+       │   ├── __init__.py
+       │   └── chart_generator.py         # Same as original
+       ├── tests/
+       │   ├── __init__.py
+       │   └── test_chart_generator.py    # Same as original
+       ├── data/
+       │   └── sample_sales.csv           # Same as original
+       ├── requirements.txt               # UPGRADED versions
+       ├── README.md                      # Updated documentation
+       ├── SOLUTION.md                    # Your fix explanation
+       └── .gitignore
+   ```
+
+2. Copy all source files from original project (unchanged):
+   - All Python source files (`.py`)
+   - Data files
+   - Documentation files
+   - `.gitignore`
+
+3. Create upgraded `requirements.txt` with modern library versions that support:
+   - matplotlib's `stairs()` method
+   - numpy's `method` parameter in `percentile()`
+   - pandas datetime resampling operations
+
+4. Write `SOLUTION.md` documenting:
+   - Original issues identified
+   - Specific library versions that were problematic
+   - New minimum versions required
+   - Rationale for each upgrade
+   - Testing results
+
+### Phase 4: Verification in Fixed Project
+1. Create a fresh virtual environment in the fixed project:
+   ```powershell
+   cd issue_project_fixed
+   python -m venv .venv
+   .venv\Scripts\activate
+   ```
+
+2. Install upgraded dependencies:
+   ```powershell
+   pip install -r requirements.txt
+   ```
+
+3. Execute the main project script:
+   ```powershell
+   python src/chart_generator.py
+   ```
+   Verify it runs successfully without errors
+
+4. Run all automated tests:
+   ```powershell
+   pytest tests/ -v
+   ```
+   Confirm all tests pass
+
+5. Verify critical functionality:
+   - Chart generation with `stairs()` method works
+   - Percentile calculations with `method='linear'` work correctly
+   - Time series resampling and aggregation function properly
+   - Output files are generated correctly
+
+### Phase 5: Full Validation Execution
+1. Run the entire project using environment setup and execution scripts
+2. Verify system launches successfully without errors
+3. Execute all automated test cases and ensure they pass
+4. Capture all outputs, logs, and error traces if failures occur
+5. Confirm project meets expected functionality under all test scenarios
+6. Document all runtime results with explicit test case status
+
+## Output Specification
+
+### Required Deliverables
+
+**Directory Structure:**
+```
+grok-fast/
+├── issue_project/                    # Original (unchanged)
+└── issue_project_fixed/              # Fixed version
+    ├── .venv/                        # Fresh virtual environment
+    ├── src/
+    │   ├── __init__.py
+    │   └── chart_generator.py         # Identical to original
+    ├── tests/
+    │   ├── __init__.py
+    │   └── test_chart_generator.py    # Identical to original
+    ├── data/
+    │   └── sample_sales.csv           # Identical to original
+    ├── requirements.txt               # UPGRADED with new versions
+    ├── README.md                      # Updated documentation
+    ├── SOLUTION.md                    # Detailed fix explanation
+    └── .gitignore                     # Copied from original
+```
+
+### SOLUTION.md Content Requirements
+
+Document the following:
+1. **Problem Analysis** — Specific errors from original test runs
+2. **Root Causes** — Which library versions lacked which features
+3. **Dependency Upgrades** — Exact versions upgraded and minimum versions required
+4. **Implementation** — How the fix was applied (only requirements.txt modified)
+5. **Test Results** — All 11 test cases passed with detailed summary
+6. **Validation Summary** — Confirmation that functionality works as expected
+
+### Validation Report
+
+Provide a comprehensive summary including:
+- Environment setup status (success/failure)
+- System launch results (success/failure)
+- Test execution results (passed/failed count)
+- Functionality verification (each critical feature tested)
+- Runtime performance and consistency
+
+## Constraints & Preferences
+
+### ✅ What You MUST Do
+1. Create completely new `issue_project_fixed` directory
+2. Use fresh virtual environment (`.venv`) in fixed project only
+3. Only modify `requirements.txt` — upgrade library versions
+4. Keep all Python source files identical to original (no code changes)
+5. Ensure all tests pass after dependency upgrade
+6. Document solution comprehensively in `SOLUTION.md`
+7. Perform full validation as specified
+
+### ❌ What You MUST NOT Do
+1. Modify the original `issue_project` directory
+2. Change any Python source code files
+3. Use absolute paths in documentation
+4. Reuse existing global Python environments
+5. Use placeholder solutions
+6. Create unnecessary additional files
+
+### Technical Requirements
+- Python 3.x on Windows 11
+- Use PowerShell for command execution
+- All dependencies must be installed via pip
+- Virtual environments must be isolated per project
+- Tests must run via pytest with verbose output
+
+## Quality Gates
+
+Success criteria — all must be met:
+
+✓ New directory `issue_project_fixed` exists alongside `issue_project`
+✓ Fresh `.venv` environment created and activated in fixed project
+✓ Updated `requirements.txt` with modern library versions
+✓ All source code files are byte-identical to original
+✓ Running `pytest tests/ -v` shows all tests passing (11/11)
+✓ Main script execution completes without errors
+✓ All output files generated successfully
+✓ `SOLUTION.md` clearly explains dependency upgrades and testing results
+✓ Full validation report confirms system stability and functionality
+✓ No warnings or errors in test output (except non-critical deprecation warnings)
+
+## Hints for Investigation
+
+The issues are related to:
+- A matplotlib method that doesn't exist in version 3.5.0
+- A numpy function parameter not supported in version 1.21.0
+- Pandas datetime operations with issues in version 1.3.0
+
+Determine the exact minimum versions needed to resolve these issues through testing.
+
+## Critical Success Factors
+
+- **Isolation**: Each project must have its own independent virtual environment
+- **Minimal Changes**: Only `requirements.txt` should differ between original and fixed versions
+- **Complete Testing**: All 11 tests must pass in the fixed version
+- **Documentation**: Solution must be clear, accurate, and comprehensive
+- **Validation**: Full runtime execution and test validation must be performed and documented
+
+## Execution Checklist
+
+- [ ] Read KNOWN_ISSUE.md and analyze problems
+- [ ] Create fresh .venv in original project and reproduce failures
+- [ ] Identify correct upgraded library versions
+- [ ] Create new issue_project_fixed directory structure
+- [ ] Copy source files unchanged
+- [ ] Create upgraded requirements.txt
+- [ ] Create fresh .venv in fixed project
+- [ ] Install upgraded dependencies successfully
+- [ ] Run main script without errors
+- [ ] Execute pytest and verify all 11 tests pass
+- [ ] Verify all critical functionality works
+- [ ] Write comprehensive SOLUTION.md
+- [ ] Perform full validation with detailed reporting
+- [ ] Confirm all test cases passed explicitly in final report
