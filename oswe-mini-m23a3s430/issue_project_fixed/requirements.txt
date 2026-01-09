@@ -1,0 +1,8 @@
+# Upgraded dependencies that satisfy the project's modern API usage
+# Minimum versions chosen to restore functionality used in src/
+
+matplotlib==3.8.4
+numpy==1.26.4
+pandas==2.2.3
+pytest==7.4.0
+pytest-mock==3.11.0
